@@ -1,0 +1,60 @@
+Downloading pip (1.9MiB)
+ Downloaded pip
+Installed 29 packages in 75ms
+Found 50 known vulnerabilities in 6 packages
+Name              Version   ID                  Fix Versions
+----------------- --------- ------------------- ------------
+certifi           2026.7.22 PYSEC-2026-4320     2026.10.18
+certifi           2026.7.22 PYSEC-2026-4320     2026.10.18
+filelock          4.1.0     CVE-2026-112906     4.2.1
+filelock          4.1.0     CVE-2026-112940     4.2.1
+filelock          4.1.0     CVE-2026-112914     4.2.1
+filelock          4.1.0     CVE-2026-112913     4.2.1
+filelock          4.1.0     CVE-2026-112937     4.2.1
+filelock          4.1.0     CVE-2026-112907     4.2.1
+filelock          4.1.0     CVE-2026-112938     4.2.1
+filelock          4.1.0     CVE-2026-112910     4.2.1
+filelock          4.1.0     CVE-2026-112934     4.2.1
+filelock          4.1.0     CVE-2026-112909     4.2.1
+filelock          4.1.0     CVE-2026-112911     4.2.1
+filelock          4.1.0     CVE-2026-112939     4.2.1
+filelock          4.1.0     CVE-2026-112915     4.2.1
+filelock          4.1.0     CVE-2026-112935     4.2.1
+filelock          4.1.0     CVE-2026-112912     4.2.1
+filelock          4.1.0     CVE-2026-112908     4.2.1
+filelock          4.1.0     CVE-2026-112941     4.2.1
+filelock          4.1.0     CVE-2026-144352     4.3.0
+filelock          4.1.0     CVE-2026-144336     4.3.0
+filelock          4.1.0     CVE-2026-144404     4.3.0
+filelock          4.1.0     CVE-2026-144391     4.3.0
+filelock          4.1.0     CVE-2026-144393     4.3.0
+filelock          4.1.0     CVE-2026-144386     4.3.0
+filelock          4.1.0     CVE-2026-144385     4.3.0
+filelock          4.1.0     CVE-2026-144333     4.3.0
+filelock          4.1.0     CVE-2026-144382     4.3.0
+filelock          4.1.0     CVE-2026-144335     4.3.0
+filelock          4.1.0     CVE-2026-144342     4.3.0
+filelock          4.1.0     CVE-2026-144395     4.3.0
+filelock          4.1.0     CVE-2026-144403     4.3.0
+filelock          4.1.0     CVE-2026-144353     4.3.0
+filelock          4.1.0     CVE-2026-144394     4.3.0
+filelock          4.1.0     CVE-2026-144340     4.3.0
+filelock          4.1.0     CVE-2026-144387     4.3.0
+filelock          4.1.0     CVE-2026-144405     4.2.12
+filelock          4.1.0     CVE-2026-144383     4.3.0
+filelock          4.1.0     CVE-2026-144384     4.3.0
+filelock          4.1.0     CVE-2026-144389     4.3.0
+filelock          4.1.0     CVE-2026-144392     4.3.0
+filelock          4.1.0     CVE-2026-144339     4.3.0
+filelock          4.1.0     CVE-2026-144334     4.3.0
+filelock          4.1.0     CVE-2026-144338     4.3.0
+filelock          4.1.0     CVE-2026-144381     4.3.0
+filelock          4.1.0     CVE-2026-144388     4.3.0
+lxml-html-clean   0.4.5     CVE-2026-141555     0.4.7
+opentelemetry-api 1.45.1    CVE-2026-126360     1.45.2
+setuptools        84.0.0    GHSA-xmj3-9gf7-h52w 84.1.0
+transformers      5.19.0    CVE-2026-145808     5.25.0
+
+Name                    Skip Reason
+----------------------- --------------------------------------------------------------------------------------
+autonomous-learning-llm Dependency not found on PyPI and could not be audited: autonomous-learning-llm (0.1.0)

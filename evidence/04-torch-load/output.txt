@@ -1,0 +1,5 @@
+checkpoint written: /Users/aminah/Documents/Default Project/RLHF/evidence/04-torch-load/malicious.pt
+weights_only=True: refused -> UnpicklingError
+marker exists before unsafe load: False
+weights_only=False: returned
+marker exists after unsafe load: True

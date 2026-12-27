@@ -1,0 +1,40 @@
+# 04 - Unsafe checkpoint loading: torch.load with weights_only=False
+
+**Where:**
+- `training/m5_preference/dpo_trainer.py:269`
+- `training/m5_preference/grpo_trainer.py:209`
+- `training/m5_preference/reward_trainer.py:218`
+- `training/m5_preference/ppo_trainer.py:305`
+- `training/m1_transformer/generate.py:33`
+
+Note: `training/m3_sft/lora.py:179` already uses `weights_only=True`, so the safe form is known in this codebase.
+
+**What:** `torch.load(..., weights_only=False)` loads a checkpoint with the full Python pickle machinery. A crafted checkpoint can run code when it is loaded.
+
+**Why it matters:** checkpoints are files that people download, share, or copy from other machines. Anyone who can put a file in the path used by the loader (or convince a user to load it) gets code execution with the user's permissions. No server endpoint is needed.
+
+**How to reproduce:**
+
+```
+uv run python evidence/04-torch-load/torch_load_proof.py
+```
+
+The script saves a checkpoint whose payload only creates a marker file, then loads it both ways.
+
+Raw output (`evidence/04-torch-load/output.txt`):
+
+```
+checkpoint written: .../evidence/04-torch-load/malicious.pt
+weights_only=True: refused -> UnpicklingError
+marker exists before unsafe load: False
+weights_only=False: returned
+marker exists after unsafe load: True
+```
+
+`weights_only=True` refused the file. `weights_only=False` ran the payload (the marker file appeared).
+
+**Fix:** use `weights_only=True` for plain state dicts (it works in all these call sites, since they load tensors and optimizers), or store checkpoints in safetensors. If a config object must be loaded, keep it separate and validate it.
+
+**Severity:** Medium. It needs the victim to load an untrusted checkpoint, but the result is code execution.
+
+**Not proven:** There is no HTTP endpoint that loads an attacker-supplied checkpoint, so this is not remote. The proof shows the unsafe load behavior, not a delivery path.

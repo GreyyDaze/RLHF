@@ -22,3 +22,6 @@ One line per attempt: time, what, result.
 - [2026-12-28] note: Ollama is not installed here, so `/query` returns 502 after collection. The SSRF proof does not depend on it.
 - [2026-12-28] CONFIRMED serialization/DoS: slow request A took 8.10s; fast request B sent 1s later took 7.09s; B alone took 0.028s. Report: `findings/03-global-lock-dos.md`, output: `evidence/03-third/output.txt`.
 - [2026-12-28] cleanup: untracked the runtime corpus file, restored `data/provenance_manifest.jsonl`, added `data/knowledge_corpus.jsonl` to `.gitignore`.
+- [2026-12-28] extra SSRF proof: the hostname `localtest.me` resolves to 127.0.0.1 and the crawler fetched the internal page (`Host=localtest.me:9099`). Added to finding 01.
+- [2026-12-28] CONFIRMED unsafe checkpoint loading: `torch.load(weights_only=False)` executed a crafted payload; `weights_only=True` refused it. Report: `findings/04-unsafe-torch-load.md`, output: `evidence/04-torch-load/output.txt`.
+- [2026-12-28] SCA: `pip-audit` -> 50 known vulnerabilities in 6 packages (e.g. transformers 5.19.0 CVE-2026-145808, fixed 5.25.0). Report: `findings/05-vulnerable-dependencies.md`, output: `evidence/05-sca/output.txt`.

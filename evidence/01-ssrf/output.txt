@@ -18,3 +18,16 @@ HTTP 502
 2026-12-28 00:54:06.783 | INFO     | curation.pipeline:process_batch:106 - CurationPipeline: Ingested 1 -> Accepted 1 (100.0%)
 2026-12-28 00:54:06.783 | INFO     | curation.cluster:deduplicate:144 - ClusterDeduplicator: 1 input docs -> 1 canonicals retained (0 pruned across 0 clusters)
 2026-12-28 00:54:06.783 | INFO     | curation.replay_buffer:add_web_data:235 - ExperienceReplayBuffer: Added 1/1 web documents (Total: 1, Quarantined: 0)
+
+=== DNS-name bypass: localtest.me resolves to 127.0.0.1 ===
+$ python3 -c "import socket; print(socket.gethostbyname(\"localtest.me\"))"
+127.0.0.1
+
+$ uv run python -c "crawler.fetch(\"http://localtest.me:9099/documentation\")"
+docs returned: 1
+url: http://localtest.me:9099/documentation
+text: # Internal Service Documentation This is an internal service that should not be reachable from the outside. Th
+
+--- target access log (last 2) ---
+GET /fast2/documentation Host=127.0.0.1:9099 From=127.0.0.1
+GET /documentation Host=localtest.me:9099 From=127.0.0.1
