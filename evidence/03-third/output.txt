@@ -1,0 +1,12 @@
+=== parallel: A (slow URL) started, B (fast URL) 1s later ===
+B total=7.092837s
+A total=8.095003s
+real 7.11
+user 0.00
+sys 0.00
+real 8.11
+user 0.00
+sys 0.00
+
+=== control: B alone ===
+B alone total=0.027733s

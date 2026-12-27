@@ -33,6 +33,7 @@ candidate_checkpoints/
 # Local Logs & Artifacts
 logs/
 *.log
+data/knowledge_corpus.jsonl
 .pytest_cache/
 .ruff_cache/
 .coverage

@@ -9,6 +9,7 @@ Usage: python3 target_server.py <port> <logfile>
 import http.server
 import socketserver
 import sys
+import time
 
 MARKER = "INTERNAL-ONLY-MARKER-7f3a"
 
@@ -32,6 +33,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 f"GET {self.path} Host={self.headers.get('Host')} "
                 f"From={self.client_address[0]}\n"
             )
+        if "slow" in self.path:
+            time.sleep(8)
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.end_headers()

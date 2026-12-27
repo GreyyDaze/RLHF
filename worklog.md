@@ -20,3 +20,5 @@ One line per attempt: time, what, result.
 - [2026-12-28] CONFIRMED no-auth: `POST /models/rollback` with no key changed model_version 1 -> 0. Report: `findings/02-no-auth-control.md`, output: `evidence/02-no-auth/output.txt`.
 - [2026-12-28] CONFIRMED SSRF: query `http://trusted.com@127.0.0.1:9099/documentation` made the crawler fetch the internal page; it passed curation and was saved to corpus + provenance. Report: `findings/01-ssrf-bypass.md`, output: `evidence/01-ssrf/output.txt`.
 - [2026-12-28] note: Ollama is not installed here, so `/query` returns 502 after collection. The SSRF proof does not depend on it.
+- [2026-12-28] CONFIRMED serialization/DoS: slow request A took 8.10s; fast request B sent 1s later took 7.09s; B alone took 0.028s. Report: `findings/03-global-lock-dos.md`, output: `evidence/03-third/output.txt`.
+- [2026-12-28] cleanup: untracked the runtime corpus file, restored `data/provenance_manifest.jsonl`, added `data/knowledge_corpus.jsonl` to `.gitignore`.
