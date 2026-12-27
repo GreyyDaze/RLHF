@@ -10,6 +10,8 @@
 - `POST /trigger_learning` starts a training job (CPU, disk, and model state).
 - `README.md` says these endpoints are for internal orchestration only, and warns not to expose them. But the default host is `0.0.0.0`, which listens on every network interface, not only localhost.
 
+**Interaction with finding 01:** SSRF can reach internal GET routes (this server's `/health`, `/status`). It cannot call these control routes, because the fetcher only sends GET and they are POST. The two findings raise the risk together, but no state change through SSRF was demonstrated.
+
 **How to reproduce:**
 
 ```

@@ -27,7 +27,8 @@ target log: GET /documentation Host=localtest.me:9099 From=127.0.0.1
 So a filter that blocks the text `127.0.0.1` is not enough. The check must resolve the name to an IP and test the IP.
 
 **Why it matters:**
-- The server can read its own internal services (for example the Ollama API on `11434`) and cloud metadata endpoints.
+- The server can read its own internal services (for example the Ollama API on `11434`) and cloud metadata endpoints, which can return instance credentials and tokens.
+- An attacker can map the internal network: a reachable address answers with a different status code or latency than a closed one.
 - The fetched text is not thrown away. It passed curation and was written to `data/knowledge_corpus.jsonl` and the replay buffer. After a restart it is loaded into the search index, so internal text can later appear in answers to other users.
 
 **How to reproduce:**

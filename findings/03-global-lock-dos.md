@@ -9,7 +9,9 @@
 
 **What:** All requests share one lock for the entire web collection. The collection includes outbound HTTP with timeouts: the router waits up to 15s, the crawler 10s, and DuckDuckGo retries with backoff. While one request is fetching, every other request waits.
 
-**Why it matters:** One user can delay all other users. Repeating the request keeps the queue full. No login is needed.
+**Why it matters:** One user can delay all other users. Repeating the request keeps the queue full, so parallel requests, connections, and timeouts pile up. No login is needed.
+
+**Interaction with finding 01:** a slow internal URL can be chosen on purpose (SSRF), so the delay is controllable by the attacker.
 
 **How to reproduce:**
 
