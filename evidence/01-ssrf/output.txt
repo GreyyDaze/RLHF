@@ -1,0 +1,20 @@
+$ uv run python -c "from ingestion.sources.base import canonicalize_url; print(canonicalize_url(...))"
+http://trusted.com@127.0.0.1:9099/documentation
+
+$ curl -sS -X POST http://localhost:8000/query -d @-  # query is the URL
+{"detail":"Ollama inference failed: [Errno 61] Connection refused"}
+HTTP 502
+--- provenance (last 2) ---
+{"url":"https://arxiv.org/abs/2508.04149v2","sha256_hash":"91e6dc9a7a9c8ef07ce3a74269c180633736a494b0994d1f740261f2257578e0","source_name":"arxiv","timestamp":"2026-10-10T09:21:53.513434Z","status_code":200,"latency_ms":1279.0046279997114,"content_length":1316}
+{"url":"http://trusted.com@127.0.0.1:9099/documentation","sha256_hash":"e0ca1383bbc572a7b262faf9f0ae6fbccbcfd39415013d48dab1b593754047b9","source_name":"sitemap_crawler","timestamp":"2026-12-27T19:54:06.778228Z","status_code":200,"latency_ms":258.1066249986179,"content_length":649}
+
+--- knowledge_corpus (last 1) ---
+{"url": "http://trusted.com@127.0.0.1:9099/documentation", "text": "# Internal Service Documentation This is an internal service that should not be reachable from the outside. The content of this page is private. It explains how the internal deployment works and what configuration values are used. Access is restricted to the local machine and to trusted processes only. If you can read this text from a remote request, then the request was made on your behalf by the server and the network boundary was crossed without permission. The page contains enough normal English words to pass a simple text quality check, and it ends with a complete sentence. This marker identifies the response: INTERNAL-ONLY-MARKER-7f3a.", "sha256_hash": "e0ca1383bbc572a7b262faf9f0ae6fbccbcfd39415013d48dab1b593754047b9"}
+
+--- server log: ingestion lines ---
+2026-12-28 00:53:26.796 | INFO     | curation.replay_buffer:add_anchor_data:184 - ExperienceReplayBuffer: Added 3 anchor documents (Total: 3)
+2026-12-28 00:54:06.519 | INFO     | ingestion.router:route_and_fetch:105 - IngestionRouter: query='http://trusted.com@127.0.0.1:9099/documentation' classified as intent=technical_docs
+2026-12-28 00:54:06.778 | INFO     | ingestion.router:route_and_fetch:160 - IngestionRouter: successfully ingested 1 documents from sitemap_crawler (258.1ms)
+2026-12-28 00:54:06.783 | INFO     | curation.pipeline:process_batch:106 - CurationPipeline: Ingested 1 -> Accepted 1 (100.0%)
+2026-12-28 00:54:06.783 | INFO     | curation.cluster:deduplicate:144 - ClusterDeduplicator: 1 input docs -> 1 canonicals retained (0 pruned across 0 clusters)
+2026-12-28 00:54:06.783 | INFO     | curation.replay_buffer:add_web_data:235 - ExperienceReplayBuffer: Added 1/1 web documents (Total: 1, Quarantined: 0)

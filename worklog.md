@@ -18,3 +18,5 @@ One line per attempt: time, what, result.
 - [2026-12-28] `uv run pytest -q` -> 233 passed in 109.74s.
 - [2026-12-28] started server on 0.0.0.0:8000.
 - [2026-12-28] CONFIRMED no-auth: `POST /models/rollback` with no key changed model_version 1 -> 0. Report: `findings/02-no-auth-control.md`, output: `evidence/02-no-auth/output.txt`.
+- [2026-12-28] CONFIRMED SSRF: query `http://trusted.com@127.0.0.1:9099/documentation` made the crawler fetch the internal page; it passed curation and was saved to corpus + provenance. Report: `findings/01-ssrf-bypass.md`, output: `evidence/01-ssrf/output.txt`.
+- [2026-12-28] note: Ollama is not installed here, so `/query` returns 502 after collection. The SSRF proof does not depend on it.

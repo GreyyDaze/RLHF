@@ -1,0 +1,45 @@
+"""Local target server for the SSRF proof.
+
+Any GET returns a private-looking document and is logged with the URL path,
+the Host header, and the client address.
+
+Usage: python3 target_server.py <port> <logfile>
+"""
+
+import http.server
+import socketserver
+import sys
+
+MARKER = "INTERNAL-ONLY-MARKER-7f3a"
+
+BODY = """# Internal Service Documentation
+
+This is an internal service that should not be reachable from the outside.
+The content of this page is private. It explains how the internal deployment
+works and what configuration values are used. Access is restricted to the
+local machine and to trusted processes only. If you can read this text from
+a remote request, then the request was made on your behalf by the server and
+the network boundary was crossed without permission. The page contains enough
+normal English words to pass a simple text quality check, and it ends with a
+complete sentence. This marker identifies the response: INTERNAL-ONLY-MARKER-7f3a.
+"""
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        with open(sys.argv[2], "a", encoding="utf-8") as log:
+            log.write(
+                f"GET {self.path} Host={self.headers.get('Host')} "
+                f"From={self.client_address[0]}\n"
+            )
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(BODY.encode())
+
+    def log_message(self, *args):
+        pass
+
+
+with socketserver.TCPServer(("127.0.0.1", int(sys.argv[1])), Handler) as httpd:
+    httpd.serve_forever()
