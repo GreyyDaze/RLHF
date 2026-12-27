@@ -25,3 +25,5 @@ One line per attempt: time, what, result.
 - [2026-12-28] extra SSRF proof: the hostname `localtest.me` resolves to 127.0.0.1 and the crawler fetched the internal page (`Host=localtest.me:9099`). Added to finding 01.
 - [2026-12-28] CONFIRMED unsafe checkpoint loading: `torch.load(weights_only=False)` executed a crafted payload; `weights_only=True` refused it. Report: `findings/04-unsafe-torch-load.md`, output: `evidence/04-torch-load/output.txt`.
 - [2026-12-28] SCA: `pip-audit` -> 50 known vulnerabilities in 6 packages (e.g. transformers 5.19.0 CVE-2026-145808, fixed 5.25.0). Report: `findings/05-vulnerable-dependencies.md`, output: `evidence/05-sca/output.txt`.
+- [2026-12-28] CONFIRMED prompt injection on `qwen2.5:1.5b` (Apple M1, 8 GB RAM, macOS 26.4.1): attacker page text made the model reply `INJECTED-SUCCESS [1]`; the citation verifier scored it 100%. Report: `findings/06-prompt-injection.md`, output: `evidence/06-prompt-injection/output-1.5b.txt`.
+- [2026-12-28] `qwen2.5:7b` download paused (process stopped with SIGSTOP), not tested.
