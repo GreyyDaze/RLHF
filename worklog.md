@@ -14,3 +14,7 @@ One line per attempt: time, what, result.
 
 - [2026-12-28] forked scanvik/RLHF -> GreyyDaze/RLHF (public), added as `fork` remote, created branch `findings`.
 - [2026-12-28] created `findings/` and `evidence/{01-ssrf,02-no-auth,03-third}/` folders.
+- [2026-12-28] `uv sync --extra dev` finished.
+- [2026-12-28] `uv run pytest -q` -> 233 passed in 109.74s.
+- [2026-12-28] started server on 0.0.0.0:8000.
+- [2026-12-28] CONFIRMED no-auth: `POST /models/rollback` with no key changed model_version 1 -> 0. Report: `findings/02-no-auth-control.md`, output: `evidence/02-no-auth/output.txt`.
