@@ -68,7 +68,7 @@ Limit of this run: the poisoned page was the only retrieved document (the Wikipe
 
 **Not proven:** The `qwen2.5:0.5b` model (the repo default) was not tested. Results are for 1.5b and 7b.
 
-**Fix status:** mitigated (partial) on branch `fixes`. Implemented: untrusted-content delimiters and instructions (layer 1), instruction-line removal (layer 2), a guard that rejects an answer citing only instruction-bearing sources (layer 4), and the existing rule that model text cannot change state (layer 5).
+**Fix status:** mitigated (partial) on branch `fixes` (`1d17c0a`). Implemented: untrusted-content delimiters and instructions (layer 1), instruction-line removal (layer 2), a guard that rejects an answer citing only instruction-bearing sources (layer 4), and the existing rule that model text cannot change state (layer 5).
 
 Retest with a **public attacker page** (gist) and `qwen2.5:1.5b` on Apple M1, 8 GB RAM:
 
