@@ -13,10 +13,15 @@ submission/
 
 ## Reading order
 
-1. `findings/02-no-auth-control.md` - easiest to understand
-2. `findings/01-ssrf-bypass.md` - strongest
-3. `findings/06-prompt-injection.md`
-4. `findings/03-global-lock-dos.md`
+Top 3 for the form:
+
+1. `findings/01-ssrf-bypass.md` - strongest
+2. `findings/06-prompt-injection.md` - most distinctive
+3. `findings/03-global-lock-dos.md` - measured
+
+Then:
+
+4. `findings/02-no-auth-control.md` - highest severity, but most common
 5. `findings/04-unsafe-torch-load.md`
 6. `findings/05-vulnerable-dependencies.md`
 7. `worklog.md` - the process
