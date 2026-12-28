@@ -49,13 +49,9 @@ class PromoteModelRequest(BaseModel):
 
 
 def require_api_key(x_api_key: str | None = Header(default=None)) -> None:
-    """Reject control requests when SCANVIK_API_KEY is configured.
-
-    Limitation: if the variable is unset, the endpoints stay open for local use.
-    Production must set it.
-    """
+    """Reject requests that do not carry the configured API key."""
     expected = os.getenv("SCANVIK_API_KEY")
-    if expected and x_api_key != expected:
+    if not expected or x_api_key != expected:
         raise HTTPException(status_code=401, detail="Missing or invalid API key.")
 
 
@@ -67,6 +63,10 @@ def create_app(
     learning_jobs: LearningJobManager | None = None,
 ) -> FastAPI:
     """Application factory constructing FastAPI gateway with dependency injection."""
+    if not os.getenv("SCANVIK_API_KEY"):
+        raise RuntimeError(
+            "SCANVIK_API_KEY is not set; refusing to start an unauthenticated server."
+        )
     app = FastAPI(
         title="Continual RAG & Alignment LLM Serving Gateway",
         description="High-concurrency FastAPI gateway with L1 semantic cache, hybrid retrieval, and zero-downtime hot-swapping.",
@@ -179,7 +179,7 @@ def create_app(
             "active_model": mgr.get_active_model(),
         }
 
-    @app.post("/query", response_model=QueryResponse)
+    @app.post("/query", response_model=QueryResponse, dependencies=[Depends(require_api_key)])
     async def process_user_query(req: QueryRequest):
         if req.stream:
             raise HTTPException(

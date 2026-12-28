@@ -1,6 +1,7 @@
 """Comprehensive End-to-End Pipeline Integration Test Suite."""
 
 import unittest
+import os
 import torch
 from loguru import logger
 from fastapi.testclient import TestClient
@@ -163,6 +164,7 @@ class TestE2EPipeline(unittest.TestCase):
         )
         app = create_app(orchestrator=orchestrator, serving_manager=serving_mgr)
         client = TestClient(app)
+        client.headers.update({"X-API-Key": os.environ["SCANVIK_API_KEY"]})
 
         # 9a. Health check
         health_resp = client.get("/health")

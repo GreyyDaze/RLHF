@@ -1,0 +1,17 @@
+=== AFTER FIX (key mandatory: control routes + /query) ===
+=== Apple M1, 8 GB RAM, macOS 26.4.1 ===
+
+$ curl -sS -w "%{http_code}" http://localhost:8000/health   # stays public
+HTTP 200
+
+$ curl -X POST /models/rollback  (no key)
+{"detail":"Missing or invalid API key."}
+HTTP 401
+
+$ curl -X POST /query  (no key)
+{"detail":"Missing or invalid API key."}
+HTTP 401
+
+$ curl -X POST /models/rollback -H "X-API-Key: testkey"
+{"status":"ROLLED_BACK","model_version":0,"anchor_restored":true}
+HTTP 200

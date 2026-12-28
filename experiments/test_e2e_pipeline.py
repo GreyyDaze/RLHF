@@ -11,12 +11,15 @@ Tests the full post-training and continual learning pipeline:
    Request Coalescing, Zero-downtime Model Hot-Swapping & Rollback.
 """
 
+import os
 import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+os.environ.setdefault("SCANVIK_API_KEY", "test-key")
 
 import torch
 from loguru import logger
@@ -216,6 +219,7 @@ def verify_e2e_pipeline():
     )
     app = create_app(orchestrator=orchestrator, serving_manager=serving_mgr)
     client = TestClient(app)
+    client.headers.update({"X-API-Key": os.environ["SCANVIK_API_KEY"]})
 
     # 9a. Health check
     health_resp = client.get("/health")

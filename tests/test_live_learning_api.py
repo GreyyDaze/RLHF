@@ -2,6 +2,7 @@ import asyncio
 import json
 import tempfile
 import time
+import os
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -81,7 +82,9 @@ class TestLiveLearningAPI(unittest.TestCase):
         )
 
         with patch("apps.server.httpx.post", return_value=mock_response) as post:
-            response = TestClient(app).post(
+            response = TestClient(
+                app, headers={"X-API-Key": os.environ["SCANVIK_API_KEY"]}
+            ).post(
                 "/query",
                 json={"query": "How does DPO work?", "top_k": 1},
             )
@@ -107,6 +110,7 @@ class TestLiveLearningAPI(unittest.TestCase):
             learning_jobs=jobs,
         )
         client = TestClient(app)
+        client.headers.update({"X-API-Key": os.environ["SCANVIK_API_KEY"]})
 
         response = client.post("/query", json={"query": "How does DPO work?", "top_k": 1})
         self.assertEqual(response.status_code, 200)
@@ -140,6 +144,7 @@ class TestLiveLearningAPI(unittest.TestCase):
                 learning_jobs=jobs,
             )
         )
+        client.headers.update({"X-API-Key": os.environ["SCANVIK_API_KEY"]})
 
         response = client.post("/query", json={"query": "How does DPO work?", "top_k": 1})
         self.assertEqual(response.status_code, 200)

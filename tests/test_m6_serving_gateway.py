@@ -1,3 +1,4 @@
+import os
 import unittest
 
 from fastapi.testclient import TestClient
@@ -32,6 +33,7 @@ class TestM6ServingGateway(unittest.TestCase):
             serving_manager=self.serving_manager,
         )
         self.client = TestClient(self.app)
+        self.client.headers.update({"X-API-Key": os.environ["SCANVIK_API_KEY"]})
 
     def test_serving_manager_rwlock_and_active_readers(self):
         """Verify ModelServingManager tracks concurrent readers under read_context."""
