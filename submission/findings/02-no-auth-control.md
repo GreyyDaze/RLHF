@@ -44,3 +44,11 @@ The model version changed from 1 to 0 with no credentials.
 **Not proven:** I did not test `/trigger_learning` end to end (it starts a long training job), and I did not test `/models/promote` (it needs a trained candidate). The missing auth is shared by all three routes in the same app.
 
 **Fix status:** fixed on branch `fixes` (`d9bc901`): the API key is mandatory on the control routes and on `/query`. Retest: `submission/evidence-fixes/02-auth/output-mandatory-after.txt`.
+
+**Still open after the fix:**
+- One shared static key in an environment variable. No per-user keys, rotation, or expiry.
+- The key is compared with `!=`, not a constant-time compare.
+- `/health`, `/status`, and `/learning/jobs/{id}` stay public. `/status` shows model and buffer state.
+- No rate limit.
+
+**Further fix:** per-client keys with rotation, `hmac.compare_digest`, a rate limit, and protect or trim `/status`.

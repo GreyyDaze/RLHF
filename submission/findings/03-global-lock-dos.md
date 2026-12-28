@@ -64,3 +64,9 @@ The times are exactly 8s, 16s, 24s ... 80s. Each request waits for all the ones 
 **Not proven:** A full outage under many parallel requests was not tested. What is proven is the serialization and the linear queue growth: with 10 requests, the last waited ~80s.
 
 **Fix status:** fixed on branch `fixes` (`6d316ec`): the network fetch runs outside the lock. Retest: 10 parallel requests at ~8.4s each (`submission/evidence-fixes/03-lock/output-after.txt`).
+
+**Still open after the fix:**
+- No cap on parallel fetches. Many concurrent requests can exhaust memory or connections.
+- No per-client rate limit.
+
+**Further fix:** an `asyncio.Semaphore` around the fetch, and a per-IP limit.

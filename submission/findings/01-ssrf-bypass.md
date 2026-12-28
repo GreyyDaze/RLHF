@@ -86,3 +86,9 @@ $ curl ... /query {"query":"http://localtest.me:9099/internal-gen/documentation"
 **Not proven:** The redirect bypass was not fully tested (`follow_redirects=True` is visible in the code, and public redirect services refuse localhost targets). Cloud metadata access was not tested (no cloud environment here).
 
 **Fix status:** fixed on branch `fixes` (`809d688`): non-public resolved IPs are blocked, and every redirect hop is checked. Retest: `submission/evidence-fixes/01-ssrf/output-after.txt` and `output-redirect-after.txt`.
+
+**Still open after the fix:**
+- DNS rebinding: the name is resolved for the check, then resolved again for the connection. A name with a short TTL can answer with a public IP first and a private IP second.
+- No domain allowlist for the crawler.
+
+**Further fix:** resolve once, connect to the checked IP with the Host header pinned; or allowlist known documentation domains.
