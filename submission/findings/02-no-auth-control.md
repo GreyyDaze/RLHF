@@ -21,7 +21,7 @@ curl -sS -X POST http://localhost:8000/models/rollback
 curl -sS http://localhost:8000/health
 ```
 
-Raw output (`evidence/02-no-auth/output.txt`):
+Raw output (`submission/evidence/02-no-auth/output.txt`):
 
 ```
 $ curl -sS http://localhost:8000/health

@@ -12,7 +12,7 @@ ollama pull qwen2.5:1.5b
 ollama pull qwen2.5:7b
 
 # 2. Local attacker page (path containing "inject" returns the injection text)
-python3 evidence/01-ssrf/target_server.py 9099 evidence/01-ssrf/target_access.log &
+python3 submission/evidence/01-ssrf/target_server.py 9099 submission/evidence/01-ssrf/target_access.log &
 
 # 3. Clean corpus for a controlled test (only the injected page in the index)
 mv data/knowledge_corpus.jsonl data/knowledge_corpus.jsonl.bak
