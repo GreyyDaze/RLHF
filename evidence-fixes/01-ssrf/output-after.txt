@@ -1,0 +1,7 @@
+=== AFTER FIX (block non-public resolved IPs) ===
+=== Apple M1, 8 GB RAM, macOS 26.4.1 ===
+target log lines before:       48
+$ curl -X POST /query {"query":"http://localtest.me:9099/injectq2/documentation","top_k":1}
+research: {'intent': 'technical_docs', 'fetched': 0, 'accepted': 0, 'indexed': 0, 'filter_stats': {}}
+evidence: 0
+target log lines after:       48

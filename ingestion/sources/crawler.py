@@ -7,7 +7,7 @@ from loguru import logger
 import trafilatura
 
 from core.schemas import ScrapedDocumentSchema
-from ingestion.sources.base import BaseIngestionSource, canonicalize_url
+from ingestion.sources.base import BaseIngestionSource, canonicalize_url, is_public_http_url
 
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
@@ -75,6 +75,9 @@ class SitemapCrawlerSource(BaseIngestionSource):
             for raw_url in urls[:max_results]:
                 canon_url = canonicalize_url(raw_url)
                 if not canon_url:
+                    continue
+                if not is_public_http_url(canon_url):
+                    logger.debug(f"Blocked non-public URL '{canon_url}'")
                     continue
                 doc = await self.fetch_single_url(client, canon_url)
                 if doc:

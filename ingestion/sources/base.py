@@ -1,5 +1,7 @@
 """Base abstraction and URL normalization utilities for ingestion sources."""
 
+import ipaddress
+import socket
 from abc import ABC, abstractmethod
 from typing import Optional
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
@@ -94,6 +96,34 @@ def canonicalize_url(raw_url: str) -> Optional[str]:
     except Exception as e:
         logger.debug(f"Failed to canonicalize URL '{raw_url}': {e}")
         return None
+
+
+def is_public_http_url(url: str) -> bool:
+    """Return True only if the URL is http(s) and every resolved IP is public.
+
+    Blocks loopback, private, link-local, and reserved ranges, which prevents
+    SSRF to internal services and cloud metadata endpoints.
+    """
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        return False
+    try:
+        infos = socket.getaddrinfo(
+            parsed.hostname,
+            parsed.port or (443 if parsed.scheme == "https" else 80),
+            proto=socket.IPPROTO_TCP,
+        )
+    except (socket.gaierror, UnicodeError):
+        return False
+    for info in infos:
+        address = info[4][0]
+        try:
+            ip = ipaddress.ip_address(address)
+        except ValueError:
+            return False
+        if not ip.is_global:
+            return False
+    return True
 
 
 class BaseIngestionSource(ABC):
