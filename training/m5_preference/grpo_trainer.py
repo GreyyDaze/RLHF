@@ -197,7 +197,7 @@ class GRPOTrainer:
             {
                 "actor_state_dict": self.actor.state_dict(),
                 "optimizer_state_dict": self.optimizer.state_dict(),
-                "config": getattr(self.actor, "config", None),
+                "config": vars(self.actor.config) if getattr(self.actor, "config", None) is not None else None,
             },
             path,
         )

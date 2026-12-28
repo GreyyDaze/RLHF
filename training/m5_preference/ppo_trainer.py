@@ -293,7 +293,7 @@ class PPOTrainer:
                 "critic_state_dict": self.critic.state_dict(),
                 "actor_optimizer_state_dict": self.actor_optimizer.state_dict(),
                 "critic_optimizer_state_dict": self.critic_optimizer.state_dict(),
-                "config": getattr(self.actor, "config", None),
+                "config": vars(self.actor.config) if getattr(self.actor, "config", None) is not None else None,
             },
             path,
         )

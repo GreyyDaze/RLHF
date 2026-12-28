@@ -257,7 +257,7 @@ class DPOTrainer:
             {
                 "model_state_dict": self.model.state_dict(),
                 "optimizer_state_dict": self.optimizer.state_dict(),
-                "config": getattr(self.model, "config", None),
+                "config": vars(self.model.config) if getattr(self.model, "config", None) is not None else None,
             },
             path,
         )

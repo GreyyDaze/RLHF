@@ -155,7 +155,7 @@ def train(
         ckpt_path = checkpoint_dir / "minigpt_shakespeare.pt"
         torch.save(
             {
-                "config": config,
+                "config": vars(config),
                 "model_state_dict": model.state_dict(),
                 "vocab": tokenizer.vocab,
                 "final_val_loss": losses["val"],

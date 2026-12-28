@@ -32,6 +32,10 @@ def generate_text(
 
     checkpoint = torch.load(ckpt_file, map_location=device, weights_only=True)
     config = checkpoint["config"]
+    if isinstance(config, dict):
+        from training.m1_transformer.config import GPTConfig
+
+        config = GPTConfig(**config)
     vocab = checkpoint["vocab"]
 
     tokenizer = CharTokenizer("".join(vocab))
