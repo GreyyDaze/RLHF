@@ -16,7 +16,7 @@
 **How to reproduce:**
 
 ```
-python3 evidence/01-ssrf/target_server.py 9099 evidence/01-ssrf/target_access.log &
+python3 submission/evidence/01-ssrf/target_server.py 9099 submission/evidence/01-ssrf/target_access.log &
 uv run uvicorn apps.server:create_app --factory --host 0.0.0.0 --port 8000 &
 
 # A: URL whose fetch takes 8s
@@ -29,7 +29,7 @@ wait
 curl ... -d '{"query":"http://127.0.0.1:9099/fast2/documentation"}'
 ```
 
-Raw output (`evidence/03-third/output.txt`):
+Raw output (`submission/evidence/03-third/output.txt`):
 
 ```
 === parallel: A (slow URL) started, B (fast URL) 1s later ===
@@ -42,7 +42,7 @@ B alone total=0.027733s
 
 B's own fetch takes milliseconds, but it waited about 7 seconds behind A. Alone it takes 0.028s. That is roughly 250 times slower.
 
-A second run with **10 parallel requests**, each fetching an 8s URL (`evidence/03-third/output-load.txt`):
+A second run with **10 parallel requests**, each fetching an 8s URL (`submission/evidence/03-third/output-load.txt`):
 
 ```
 req 2: 8.1s    req 8: 16.1s   req 9: 24.2s   req 5: 32.2s   req 3: 40.3s
@@ -63,4 +63,4 @@ The times are exactly 8s, 16s, 24s ... 80s. Each request waits for all the ones 
 
 **Not proven:** A full outage under many parallel requests was not tested. What is proven is the serialization and the linear queue growth: with 10 requests, the last waited ~80s.
 
-**Fix status:** fixed on branch `fixes` (`6d316ec`): the network fetch runs outside the lock. Retest: 10 parallel requests at ~8.4s each (`evidence-fixes/03-lock/output-after.txt`).
+**Fix status:** fixed on branch `fixes` (`6d316ec`): the network fetch runs outside the lock. Retest: 10 parallel requests at ~8.4s each (`submission/evidence-fixes/03-lock/output-after.txt`).

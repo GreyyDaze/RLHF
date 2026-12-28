@@ -3,11 +3,11 @@
 Run from the repository root, with the server started:
 
 ```
-uv run uvicorn apps.server:create_app --factory --host 0.0.0.0 --port 8000 > evidence/02-no-auth/server.log 2>&1 &
+uv run uvicorn apps.server:create_app --factory --host 0.0.0.0 --port 8000 > submission/evidence/02-no-auth/server.log 2>&1 &
 curl -sS http://localhost:8000/health
 curl -sS -X POST http://localhost:8000/models/rollback
 curl -sS http://localhost:8000/health
 ```
 
 No API key, no token, no Authorization header was sent.
-Raw output: `evidence/02-no-auth/output.txt`.
+Raw output: `submission/evidence/02-no-auth/output.txt`.

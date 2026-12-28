@@ -16,15 +16,15 @@ Note: `training/m3_sft/lora.py:179` already uses `weights_only=True`, so the saf
 **How to reproduce:**
 
 ```
-uv run python evidence/04-torch-load/torch_load_proof.py
+uv run python submission/evidence/04-torch-load/torch_load_proof.py
 ```
 
 The script saves a checkpoint whose payload only creates a marker file, then loads it both ways.
 
-Raw output (`evidence/04-torch-load/output.txt`):
+Raw output (`submission/evidence/04-torch-load/output.txt`):
 
 ```
-checkpoint written: .../evidence/04-torch-load/malicious.pt
+checkpoint written: .../submission/evidence/04-torch-load/malicious.pt
 weights_only=True: refused -> UnpicklingError
 marker exists before unsafe load: False
 weights_only=False: returned
@@ -39,4 +39,4 @@ marker exists after unsafe load: True
 
 **Not proven:** There is no HTTP endpoint that loads an attacker-supplied checkpoint, so this is not remote. The proof shows the unsafe load behavior, not a delivery path.
 
-**Fix status:** fixed on branch `fixes` (`d3f8390`, `b48ed78`): `weights_only=True` at every call site, and checkpoint config is saved as a plain dict. Retest: `evidence-fixes/04-torch-load/output-after.txt`; full suite 233 passed.
+**Fix status:** fixed on branch `fixes` (`d3f8390`, `b48ed78`): `weights_only=True` at every call site, and checkpoint config is saved as a plain dict. Retest: `submission/evidence-fixes/04-torch-load/output-after.txt`; full suite 233 passed.

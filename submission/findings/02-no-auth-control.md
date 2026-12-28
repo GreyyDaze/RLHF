@@ -21,7 +21,7 @@ curl -sS -X POST http://localhost:8000/models/rollback
 curl -sS http://localhost:8000/health
 ```
 
-Raw output (`evidence/02-no-auth/output.txt`):
+Raw output (`submission/evidence/02-no-auth/output.txt`):
 
 ```
 $ curl -sS http://localhost:8000/health
@@ -43,4 +43,4 @@ The model version changed from 1 to 0 with no credentials.
 
 **Not proven:** I did not test `/trigger_learning` end to end (it starts a long training job), and I did not test `/models/promote` (it needs a trained candidate). The missing auth is shared by all three routes in the same app.
 
-**Fix status:** fixed on branch `fixes` (`d9bc901`): the API key is mandatory on the control routes and on `/query`. Retest: `evidence-fixes/02-auth/output-mandatory-after.txt`.
+**Fix status:** fixed on branch `fixes` (`d9bc901`): the API key is mandatory on the control routes and on `/query`. Retest: `submission/evidence-fixes/02-auth/output-mandatory-after.txt`.

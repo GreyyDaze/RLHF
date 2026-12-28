@@ -1,0 +1,37 @@
+# Submission
+
+All the work for the Scanvik hiring task, in one place. This is the `fixes` branch: the reports plus the fixes and their retests.
+
+```
+submission/
+├── README.md         (this file)
+├── worklog.md        (every attempt, with the machine and environment)
+├── findings/         01-06 reports, each with a Fix status line
+├── evidence/         raw commands and outputs, one folder per finding
+└── evidence-fixes/   retest after each fix
+```
+
+## Reading order
+
+1. `findings/02-no-auth-control.md` - easiest to understand
+2. `findings/01-ssrf-bypass.md` - strongest
+3. `findings/06-prompt-injection.md`
+4. `findings/03-global-lock-dos.md`
+5. `findings/04-unsafe-torch-load.md`
+6. `findings/05-vulnerable-dependencies.md`
+7. `worklog.md` - the process
+
+Each report names its evidence files. Start with `commands.txt`, then `output*.txt`.
+
+## Fix status
+
+| Finding | Status | Retest |
+|---|---|---|
+| 01 SSRF | fixed | `evidence-fixes/01-ssrf/` |
+| 02 no auth | fixed | `evidence-fixes/02-auth/` |
+| 03 lock | fixed | `evidence-fixes/03-lock/` |
+| 04 torch.load | fixed | `evidence-fixes/04-torch-load/` |
+| 05 deps | not fixed | - |
+| 06 injection | not fixed | - |
+
+Full test suite after the fixes: 233 passed.

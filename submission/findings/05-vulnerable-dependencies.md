@@ -22,7 +22,7 @@ uv export --format requirements-txt --no-hashes > requirements.txt
 uvx pip-audit -r requirements.txt
 ```
 
-Raw output: `evidence/05-sca/output.txt` (summary: `Found 50 known vulnerabilities in 6 packages`).
+Raw output: `submission/evidence/05-sca/output.txt` (summary: `Found 50 known vulnerabilities in 6 packages`).
 
 **Fix:** upgrade the affected packages (`uv lock --upgrade-package transformers`, and so on), then re-run the test suite. Pin a version that is not affected.
 

@@ -4,7 +4,7 @@ Run from the repository root, with the API server and the local target server ru
 The target sleeps 8 seconds on paths containing `slow`.
 
 ```
-python3 evidence/01-ssrf/target_server.py 9099 evidence/01-ssrf/target_access.log &
+python3 submission/evidence/01-ssrf/target_server.py 9099 submission/evidence/01-ssrf/target_access.log &
 uv run uvicorn apps.server:create_app --factory --host 0.0.0.0 --port 8000 &
 
 # A: slow URL, started in the background
@@ -26,4 +26,4 @@ curl -sS -o /dev/null -w 'B alone total=%{time_total}s\n' -X POST http://localho
   -d '{"query":"http://127.0.0.1:9099/fast2/documentation","top_k":3}'
 ```
 
-Raw output: `evidence/03-third/output.txt`.
+Raw output: `submission/evidence/03-third/output.txt`.
