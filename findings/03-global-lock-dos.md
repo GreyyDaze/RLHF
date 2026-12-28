@@ -42,6 +42,17 @@ B alone total=0.027733s
 
 B's own fetch takes milliseconds, but it waited about 7 seconds behind A. Alone it takes 0.028s. That is roughly 250 times slower.
 
+A second run with **10 parallel requests**, each fetching an 8s URL (`evidence/03-third/output-load.txt`):
+
+```
+req 2: 8.1s    req 8: 16.1s   req 9: 24.2s   req 5: 32.2s   req 3: 40.3s
+req 7: 48.4s   req 6: 56.4s   req 1: 64.4s   req 4: 72.5s   req 10: 80.5s
+```
+
+The times are exactly 8s, 16s, 24s ... 80s. Each request waits for all the ones before it. The last one waits ten times longer than one fetch.
+
+(An earlier run was discarded: the test page was too short, so the router fell back to DuckDuckGo and added 23s per request. Saved as `output-load-attempt1-ddg-fallback.txt`.)
+
 **Fix:**
 - Do the network fetch outside the lock. Lock only the shared writes (index, buffer, corpus file).
 - Or use a queue with a bounded number of workers.
@@ -50,4 +61,4 @@ B's own fetch takes milliseconds, but it waited about 7 seconds behind A. Alone 
 
 **Severity:** Medium. Availability impact, remote, no login, easy to repeat.
 
-**Not proven:** A full outage under many parallel requests was not tested. What is proven is the serialization: one slow request delays the others, and no limit stops repetition.
+**Not proven:** A full outage under many parallel requests was not tested. What is proven is the serialization and the linear queue growth: with 10 requests, the last waited ~80s.

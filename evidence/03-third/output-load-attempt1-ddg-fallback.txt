@@ -1,0 +1,12 @@
+=== 10 parallel /query requests, each fetches an 8s slow URL ===
+=== qwen2.5:1.5b loaded but no generation (junk page is rejected) | Apple M1, 8 GB RAM ===
+req 1: 151.348096s
+req 2: 221.664722s
+req 3: 38.855676s
+req 4: 174.944792s
+req 5: 13.175194s
+req 6: 199.705021s
+req 7: 60.829946s
+req 8: 106.103661s
+req 9: 85.409944s
+req 10: 129.006040s

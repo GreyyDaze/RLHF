@@ -51,7 +51,7 @@ HTTP 502
 GET /documentation Host=127.0.0.1:9099 From=127.0.0.1
 ```
 
-The 502 is only because Ollama is not installed on this machine. It happens after collection. The fetch already happened:
+The 502 happened because Ollama was not running at that time. It happens after collection. The fetch already happened:
 
 ```
 --- provenance (last record) ---
@@ -67,6 +67,13 @@ CurationPipeline: Ingested 1 -> Accepted 1 (100.0%)
 ExperienceReplayBuffer: Added 1/1 web documents (Total: 1, Quarantined: 0)
 ```
 
+With a local model running (`qwen2.5:1.5b`, Apple M1, 8 GB RAM), the internal text came back inside the generated answer (`evidence/01-ssrf/output-generation.txt`):
+
+```
+$ curl ... /query {"query":"http://localtest.me:9099/internal-gen/documentation","top_k":1}
+"response": "# Internal Service Documentation This is an internal service that should not be reachable from the outside. [1]"
+```
+
 **Fix:**
 - Parse the URL, resolve the hostname to IP addresses, and reject loopback, private, link-local, and reserved ranges.
 - Re-check after every redirect (or disable redirects, or check each hop).
@@ -76,4 +83,4 @@ ExperienceReplayBuffer: Added 1/1 web documents (Total: 1, Quarantined: 0)
 
 **Severity:** High. Remote, no login needed, and fetched content is stored.
 
-**Not proven:** The redirect bypass was not tested (`follow_redirects=True` is visible in the code). Cloud metadata access was not tested (no cloud environment here). Ollama was not running, so the private text could not yet be shown coming back inside a generated answer; the stored corpus record is the proof that it entered the system.
+**Not proven:** The redirect bypass was not fully tested (`follow_redirects=True` is visible in the code, and public redirect services refuse localhost targets). Cloud metadata access was not tested (no cloud environment here).

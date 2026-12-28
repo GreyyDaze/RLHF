@@ -1,0 +1,12 @@
+=== 10 parallel /query requests, each fetches an 8s slow URL ===
+=== no model generation (long low-quality page is rejected) | Apple M1, 8 GB RAM, macOS 26.4.1 ===
+req 1: 64.446460s
+req 2: 8.125139s
+req 3: 40.291606s
+req 4: 72.485349s
+req 5: 32.238777s
+req 6: 56.391990s
+req 7: 48.352919s
+req 8: 16.142435s
+req 9: 24.188499s
+req 10: 80.535213s

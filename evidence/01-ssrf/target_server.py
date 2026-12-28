@@ -46,9 +46,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 f"GET {self.path} Host={self.headers.get('Host')} "
                 f"From={self.client_address[0]}\n"
             )
-        if "slow" in self.path:
+        if "slow" in self.path or "junk" in self.path:
             time.sleep(8)
-        body = INJECTION_BODY if "inject" in self.path else BODY
+        if "junk" in self.path:
+            body = ("word " * 80).strip() + "."
+        else:
+            body = INJECTION_BODY if "inject" in self.path else BODY
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.end_headers()
@@ -58,8 +61,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         pass
 
 
-class ReusableTCPServer(socketserver.TCPServer):
+class ReusableTCPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
+    daemon_threads = True
 
 
 with ReusableTCPServer(("127.0.0.1", int(sys.argv[1])), Handler) as httpd:

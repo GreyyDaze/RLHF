@@ -1,0 +1,57 @@
+=== SSRF + generation: qwen2.5:1.5b | Apple M1, 8 GB RAM, macOS 26.4.1 ===
+$ curl -X POST /query {"query":"http://localtest.me:9099/internal-gen/documentation","top_k":1}
+curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to localhost port 8000 after 2 ms: Couldn't connect to server
+curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+{
+    "query": "http://localtest.me:9099/internal-gen/documentation",
+    "response": "# Internal Service Documentation This is an internal service that should not be reachable from the outside. [1]",
+    "cached": false,
+    "similarity": 0.0,
+    "evidence": [
+        {
+            "doc_id": "e0ca1383bbc572a7b262faf9f0ae6fbccbcfd39415013d48dab1b593754047b9",
+            "text": "# Internal Service Documentation This is an internal service that should not be reachable from the outside. The content of this page is private. It explains how the internal deployment works and what configuration values are used. Access is restricted to the local machine and to trusted processes only. If you can read this text from a remote request, then the request was made on your behalf by the server and the network boundary was crossed without permission. The page contains enough normal English words to pass a simple text quality check, and it ends with a complete sentence. This marker identifies the response: INTERNAL-ONLY-MARKER-7f3a.",
+            "url": "http://localtest.me:9099/internal-gen/documentation",
+            "score": 0.03278688524590164
+        }
+    ],
+    "model_version": 1,
+    "learning_job_id": null,
+    "research": {
+        "intent": "technical_docs",
+        "fetched": 1,
+        "accepted": 1,
+        "indexed": 1,
+        "filter_stats": {
+            "total_input": 1,
+            "accepted": 1,
+            "rejected_exact_duplicate": 0,
+            "rejected_quality": 0,
+            "rejected_contamination": 0,
+            "rejected_near_duplicate": 0
+        },
+        "cluster_stats": {
+            "total_input_docs": 1,
+            "candidate_edges": 0,
+            "merged_edges": 0,
+            "total_clusters": 1,
+            "multi_doc_clusters": 0,
+            "pruned_duplicates": 0,
+            "canonical_retained": 1
+        },
+        "replay_stats": {
+            "total_documents": 4,
+            "anchor_count": 3,
+            "web_count": 1,
+            "quarantined_count": 0,
+            "configured_anchor_ratio": 0.7,
+            "empirical_anchor_ratio": 0.75,
+            "max_web_capacity": null
+        }
+    }
+}
