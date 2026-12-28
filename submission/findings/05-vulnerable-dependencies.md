@@ -31,3 +31,13 @@ Raw output: `submission/evidence/05-sca/output.txt` (summary: `Found 50 known vu
 **Not proven:** Whether each CVE can be triggered in this project. That needs a per-CVE analysis of the advisory and the code path.
 
 **Fix status:** not fixed. Package upgrades are still needed.
+
+**Fix plan (not applied):**
+1. Upgrade the affected packages:
+   `uv lock --upgrade-package transformers --upgrade-package lxml-html-clean --upgrade-package certifi --upgrade-package opentelemetry-api --upgrade-package setuptools --upgrade-package filelock`
+   Targets: `transformers >= 5.25.0`, `lxml-html-clean >= 0.4.7`, `certifi >= 2026.10.18`, `opentelemetry-api >= 1.45.2`, `setuptools >= 84.1.0`, `filelock >= 4.3.0`.
+2. `uv sync --extra dev`
+3. `uv run pytest` - the full 233-test suite.
+4. `uvx pip-audit` on the new lockfile to confirm the list shrank.
+
+Risk: `transformers 5.19 -> 5.25` may break the HF worker. The tests must pass before shipping.

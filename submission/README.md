@@ -31,7 +31,7 @@ Each report names its evidence files. Start with `commands.txt`, then `output*.t
 | 02 no auth | fixed | `evidence-fixes/02-auth/` |
 | 03 lock | fixed | `evidence-fixes/03-lock/` |
 | 04 torch.load | fixed | `evidence-fixes/04-torch-load/` |
-| 05 deps | not fixed | - |
-| 06 injection | not fixed | - |
+| 05 deps | not fixed - plan in report | - |
+| 06 injection | not fixed - plan in report | - |
 
 Full test suite after the fixes: 233 passed.
