@@ -1,0 +1,13 @@
+=== AFTER FIX (fetch outside the lock) ===
+=== 10 parallel /query requests, each fetches an 8s slow URL ===
+=== Apple M1, 8 GB RAM, macOS 26.4.1 ===
+req 1: 8.410465s
+req 2: 8.412189s
+req 3: 8.411474s
+req 4: 8.411052s
+req 5: 8.410553s
+req 6: 8.414805s
+req 7: 8.411670s
+req 8: 8.412209s
+req 9: 8.411030s
+req 10: 8.408966s

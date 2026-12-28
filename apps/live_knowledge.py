@@ -70,20 +70,20 @@ class LiveKnowledgeService:
         logger.info(f"Loaded {loaded} persistent knowledge documents from {self.corpus_path}")
 
     async def collect_and_index(self, query: str, max_results: int = 5) -> dict:
-        async with self._lock:
-            intent, scraped_docs = await self.router.route_and_fetch(
-                query,
-                max_results=max_results,
-            )
-            if not scraped_docs:
-                return {
-                    "intent": intent.value,
-                    "fetched": 0,
-                    "accepted": 0,
-                    "indexed": 0,
-                    "filter_stats": {},
-                }
+        intent, scraped_docs = await self.router.route_and_fetch(
+            query,
+            max_results=max_results,
+        )
+        if not scraped_docs:
+            return {
+                "intent": intent.value,
+                "fetched": 0,
+                "accepted": 0,
+                "indexed": 0,
+                "filter_stats": {},
+            }
 
+        async with self._lock:
             cleaned_docs, filter_stats = self.curation.process_batch(scraped_docs)
             candidate_pairs = []
             for index, left in enumerate(cleaned_docs):
