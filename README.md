@@ -97,7 +97,8 @@ Launch the background service:
 
 ```bash
 mkdir -p logs
-nohup uv run uvicorn apps.server:create_app --factory --host 0.0.0.0 --port 8000 > logs/server.log 2>&1 &
+export SCANVIK_API_KEY="change-me"
+nohup uv run uvicorn apps.server:create_app --factory --host 127.0.0.1 --port 8000 > logs/server.log 2>&1 &
 ```
 
 Confirm health status:
@@ -111,7 +112,7 @@ curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://localhost:8000/h
 Submit a query. The engine researches the topic, curates and indexes accepted source documents, retrieves supporting passages, and generates a grounded response with passage citations:
 
 ```bash
-curl -sS -X POST http://localhost:8000/query   -H "Content-Type: application/json"   -d '{"query":"How does Direct Preference Optimization eliminate the reward model?","top_k":3}'   | python -m json.tool
+curl -sS -X POST http://localhost:8000/query   -H "Content-Type: application/json" -H "X-API-Key: $SCANVIK_API_KEY"   -d '{"query":"How does Direct Preference Optimization eliminate the reward model?","top_k":3}'   | python -m json.tool
 ```
 
 > [!TIP]
@@ -122,7 +123,7 @@ curl -sS -X POST http://localhost:8000/query   -H "Content-Type: application/jso
 Accepted documents persist in `data/knowledge_corpus.jsonl`. When 5 or more new reviewed records accumulate, the background LoRA post-training worker automatically queues. You can also trigger learning manually:
 
 ```bash
-curl -sS -X POST http://localhost:8000/trigger_learning   -H "Content-Type: application/json"   -d '{"force":true}'   | python -m json.tool
+curl -sS -X POST http://localhost:8000/trigger_learning   -H "Content-Type: application/json" -H "X-API-Key: $SCANVIK_API_KEY"   -d '{"force":true}'   | python -m json.tool
 ```
 
 ### Step 5: Monitor Learning Job & Gate Evaluation
@@ -148,7 +149,7 @@ curl -sS http://localhost:8000/status | python -m json.tool
 If required, instantly roll back the active serving model to the initial golden anchor:
 
 ```bash
-curl -sS -X POST http://localhost:8000/models/rollback | python -m json.tool
+curl -sS -X POST http://localhost:8000/models/rollback -H "X-API-Key: $SCANVIK_API_KEY" | python -m json.tool
 ```
 
 ---
@@ -210,7 +211,7 @@ autonomous-learning-llm/
 
 ## Security & Operational Notes
 
-- **Network Security**: The API endpoints (especially `/trigger_learning` and `/models/rollback`) are intended for internal service orchestration. Do not expose this service through public tunnels (e.g. ngrok, Cloudflare Tunnel) without adding mutual TLS, reverse proxy authentication, or API keys.
+- **Network Security**: `/query` and the control endpoints require the `X-API-Key` header matching `SCANVIK_API_KEY`, and the server refuses to start without it. The default bind address is `127.0.0.1`. Do not expose this service through public tunnels without TLS and a reverse proxy; the single shared key is not a full authentication system.
 - **Stateless Post-Training Worker**: The Hugging Face LoRA post-training worker runs as an isolated asynchronous task to preserve serving gateway responsiveness.
 - **Audit Logging**: Every web document, training job, evaluation report, and model rollback is immutably logged under `data/provenance_manifest.jsonl` and `logs/`.
 

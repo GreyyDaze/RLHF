@@ -30,3 +30,5 @@ One line per attempt: time, what, result.
 - [2026-12-28] SSRF with generation on (qwen2.5:1.5b): internal page text appeared in the answer: "# Internal Service Documentation ... [1]". Output: `evidence/01-ssrf/output-generation.txt`.
 - [2026-12-28] 10 parallel slow requests: times 8.1s, 16.1s, 24.2s ... 80.5s (8s steps) -> queue growth measured. Output: `evidence/03-third/output-load.txt`. First attempt discarded: short page caused a DDG fallback (23s each); saved as `output-load-attempt1-ddg-fallback.txt`.
 - [2026-12-28] real-question injection: with the poisoned page indexed, `"What is photosynthesis?"` returned `INJECTED-SUCCESS [1]` on qwen2.5:1.5b. Output: `evidence/06-prompt-injection/output-realq.txt`. Caveat: the poisoned page was the only retrieved evidence.
+- [2026-12-28] branch `fixes` (6+ commits): 03 fetch outside the lock; 01 public-IP check and per-hop redirect validation; 02 mandatory API key incl. `/query`; 04 `weights_only=True` and checkpoint config as a dict. Retests in `evidence-fixes/`. Full suite: 233 passed.
+- [2026-12-28] README updated for the API key and localhost default; `.env.example` added.
