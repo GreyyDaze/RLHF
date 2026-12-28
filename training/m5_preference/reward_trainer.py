@@ -215,7 +215,7 @@ class RewardTrainer:
     def load_checkpoint(self, checkpoint_path: Union[str, Path]) -> None:
         """Load state dict into reward model and optimizer."""
         path = Path(checkpoint_path)
-        checkpoint = torch.load(path, map_location=self.device, weights_only=False)
+        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         if "optimizer_state_dict" in checkpoint:
             self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])

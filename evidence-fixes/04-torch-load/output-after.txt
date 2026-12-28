@@ -1,0 +1,20 @@
+=== AFTER FIX (weights_only=True at all call sites) ===
+=== Apple M1, 8 GB RAM, macOS 26.4.1 ===
+
+$ grep -rn "weights_only=False" training/
+(no matches)
+
+$ grep -rn "weights_only=True" training/
+training/m1_transformer/generate.py:33:    checkpoint = torch.load(ckpt_file, map_location=device, weights_only=True)
+training/m3_sft/lora.py:179:    state_dict = torch.load(adapter_file, map_location="cpu", weights_only=True)
+training/m5_preference/reward_trainer.py:218:        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
+training/m5_preference/ppo_trainer.py:305:        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
+training/m5_preference/grpo_trainer.py:209:        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
+training/m5_preference/dpo_trainer.py:269:        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
+
+$ uv run python evidence/04-torch-load/torch_load_proof.py
+checkpoint written: /Users/aminah/Documents/Default Project/RLHF/evidence/04-torch-load/malicious.pt
+weights_only=True: refused -> UnpicklingError
+marker exists before unsafe load: False
+weights_only=False: returned
+marker exists after unsafe load: True

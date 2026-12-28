@@ -30,7 +30,7 @@ def generate_text(
     if not ckpt_file.exists():
         raise FileNotFoundError(f"Checkpoint not found at {ckpt_file}. Run train.py first.")
 
-    checkpoint = torch.load(ckpt_file, map_location=device, weights_only=False)
+    checkpoint = torch.load(ckpt_file, map_location=device, weights_only=True)
     config = checkpoint["config"]
     vocab = checkpoint["vocab"]
 
