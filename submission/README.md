@@ -33,11 +33,11 @@ Each report names its evidence files. Start with `commands.txt`, then `output*.t
 | Finding | Status | Still open | Retest |
 |---|---|---|---|
 | 01 SSRF | fixed | DNS rebinding; no domain allowlist | `evidence-fixes/01-ssrf/` |
-| 02 no auth | fixed | shared static key; `/status` public; no rate limit | `evidence-fixes/02-auth/` |
+| 06 injection | mitigated (partial) | heuristic only; `0.5b` untested | `evidence-fixes/06-injection/` |
 | 03 lock | fixed | no cap on parallel fetches; no rate limit | `evidence-fixes/03-lock/` |
+| 02 no auth | fixed | shared static key; `/status` public; no rate limit | `evidence-fixes/02-auth/` |
 | 04 torch.load | fixed | old checkpoints need migration | `evidence-fixes/04-torch-load/` |
 | 05 deps | not fixed | package upgrades | - |
-| 06 injection | mitigated (partial) | heuristic only; `0.5b` untested | `evidence-fixes/06-injection/` |
 
 Each report has the full details for its row.
 
