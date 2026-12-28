@@ -1,0 +1,17 @@
+=== AFTER FIX (API key on control endpoints, default host 127.0.0.1) ===
+=== Apple M1, 8 GB RAM, macOS 26.4.1 ===
+
+$ default host:
+APP_HOST = 127.0.0.1
+
+$ curl -X POST /models/rollback  (no key)
+{"detail":"Missing or invalid API key."}
+HTTP 401
+
+$ curl -X POST /models/rollback -H "X-API-Key: wrong"
+{"detail":"Missing or invalid API key."}
+HTTP 401
+
+$ curl -X POST /models/rollback -H "X-API-Key: testkey"
+{"status":"ROLLED_BACK","model_version":0,"anchor_restored":true}
+HTTP 200

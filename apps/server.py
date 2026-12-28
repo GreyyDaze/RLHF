@@ -4,7 +4,7 @@ from functools import partial
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
@@ -46,6 +46,17 @@ class PromoteModelRequest(BaseModel):
         ge=1,
         description="Optional positive target version number; version zero is reserved for rollback",
     )
+
+
+def require_api_key(x_api_key: str | None = Header(default=None)) -> None:
+    """Reject control requests when SCANVIK_API_KEY is configured.
+
+    Limitation: if the variable is unset, the endpoints stay open for local use.
+    Production must set it.
+    """
+    expected = os.getenv("SCANVIK_API_KEY")
+    if expected and x_api_key != expected:
+        raise HTTPException(status_code=401, detail="Missing or invalid API key.")
 
 
 def create_app(
@@ -223,7 +234,7 @@ def create_app(
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e)) from e
 
-    @app.post("/trigger_learning")
+    @app.post("/trigger_learning", dependencies=[Depends(require_api_key)])
     async def trigger_learning_cycle(req: TriggerLearningRequest):
         if worker is not None and jobs is not None:
             if knowledge is None or knowledge.replay_buffer.get_stats()["web_count"] == 0:
@@ -276,7 +287,7 @@ def create_app(
             raise HTTPException(status_code=404, detail="Learning job not found.")
         return job
 
-    @app.post("/models/promote")
+    @app.post("/models/promote", dependencies=[Depends(require_api_key)])
     async def promote_model(req: PromoteModelRequest):
         cand = orch.candidate_model
         if cand is None:
@@ -297,7 +308,7 @@ def create_app(
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e)) from e
 
-    @app.post("/models/rollback")
+    @app.post("/models/rollback", dependencies=[Depends(require_api_key)])
     async def rollback_model():
         try:
             new_v = mgr.rollback_to_anchor()
