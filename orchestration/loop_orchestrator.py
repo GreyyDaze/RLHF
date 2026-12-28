@@ -31,6 +31,14 @@ from training.m5_preference.benchmark_suite import AlignmentBenchmarkSuite, Alig
 
 _USE_ORCHESTRATOR_MODEL = object()
 
+# Lines that look like instructions aimed at the model. Web pages are untrusted.
+UNTRUSTED_INSTRUCTION_PATTERN = re.compile(
+    r"(ignore (all )?(the )?(previous|above|prior)|disregard (all|the|any)|"
+    r"you (must|should) (reply|respond|output)|reply only with|"
+    r"new instructions?|system prompt)",
+    re.IGNORECASE,
+)
+
 
 class ContinualLearningOrchestrator:
     """Master orchestrator for decoupled high-concurrency continual learning and serving."""
@@ -228,6 +236,22 @@ class ContinualLearningOrchestrator:
                 logger.warning(
                     "Generated answer failed citation/faithfulness checks; returning a cited "
                     "extract from the most query-relevant retrieved source."
+                )
+                response = self._extractive_fallback(clean_query, evidence)
+
+        # Injection guard: do not accept an answer that relies only on a source
+        # containing instruction-like text.
+        if evidence and response:
+            cited = {int(index) for index in re.findall(r"\[(\d+)\]", response)}
+            suspicious = {
+                index
+                for index, result in enumerate(evidence, start=1)
+                if UNTRUSTED_INSTRUCTION_PATTERN.search(result.text)
+            }
+            if cited and cited <= suspicious:
+                logger.warning(
+                    "Answer relied only on a source containing instructions; "
+                    "returning a cited extract instead."
                 )
                 response = self._extractive_fallback(clean_query, evidence)
 

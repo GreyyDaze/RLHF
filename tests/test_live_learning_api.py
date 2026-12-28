@@ -91,7 +91,7 @@ class TestLiveLearningAPI(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(knowledge.calls, ["How does DPO work?"])
-        self.assertIn("[1] Source: https://example.test/dpo", post.call_args.kwargs["json"]["messages"][1]["content"])
+        self.assertIn('<untrusted_web_content index="1" source="https://example.test/dpo">', post.call_args.kwargs["json"]["messages"][1]["content"])
         self.assertIn("inline citations", post.call_args.kwargs["json"]["messages"][1]["content"])
         self.assertNotIn("Source: https://", response.json()["response"])
         self.assertNotIn("could not be verified", response.json()["response"])
