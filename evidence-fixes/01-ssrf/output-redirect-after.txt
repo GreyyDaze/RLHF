@@ -1,0 +1,11 @@
+=== AFTER FIX (validate every redirect hop) ===
+=== Apple M1, 8 GB RAM, macOS 26.4.1 ===
+internal target log lines before:       48
+$ uv run python evidence-fixes/01-ssrf/redirect_check.py
+2026-12-28 07:10:49.813 | DEBUG    | ingestion.sources.crawler:fetch_single_url:97 - Blocked non-public URL 'http://127.0.0.1:9099/documentation'
+documents returned: 0
+expected: 0 (hop 1 allowed, hop 2 blocked)
+internal target log lines after:       48
+
+--- redirect source log ---
+GET /redirect Host=127.0.0.1:9098 From=127.0.0.1

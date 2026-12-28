@@ -46,6 +46,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 f"GET {self.path} Host={self.headers.get('Host')} "
                 f"From={self.client_address[0]}\n"
             )
+        if "redirect" in self.path:
+            self.send_response(302)
+            self.send_header("Location", "http://127.0.0.1:9099/documentation")
+            self.end_headers()
+            return
         if "slow" in self.path or "junk" in self.path:
             time.sleep(8)
         if "junk" in self.path:

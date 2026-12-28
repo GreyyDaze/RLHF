@@ -2,6 +2,7 @@
 
 import re
 from typing import Optional
+from urllib.parse import urljoin
 import httpx
 from loguru import logger
 import trafilatura
@@ -71,7 +72,7 @@ class SitemapCrawlerSource(BaseIngestionSource):
         urls = [query] if isinstance(query, str) else list(query)
 
         headers = {"User-Agent": USER_AGENT}
-        async with httpx.AsyncClient(timeout=self.timeout, headers=headers, follow_redirects=True) as client:
+        async with httpx.AsyncClient(timeout=self.timeout, headers=headers, follow_redirects=False) as client:
             for raw_url in urls[:max_results]:
                 canon_url = canonicalize_url(raw_url)
                 if not canon_url:
@@ -85,25 +86,46 @@ class SitemapCrawlerSource(BaseIngestionSource):
 
         return results
 
+    MAX_REDIRECTS = 5
+
     async def fetch_single_url(self, client: httpx.AsyncClient, url: str) -> Optional[ScrapedDocumentSchema]:
-        """Fetch and extract clean markdown from a single URL."""
+        """Fetch and extract clean markdown from a single URL, checking every redirect hop."""
         try:
-            resp = await client.get(url)
-            if resp.status_code != 200:
-                logger.debug(f"HTTP {resp.status_code} fetching '{url}'")
-                return None
+            current = url
+            for _ in range(self.MAX_REDIRECTS + 1):
+                if not is_public_http_url(current):
+                    logger.debug(f"Blocked non-public URL '{current}'")
+                    return None
 
-            clean_markdown = self.extractor.extract_text(resp.text, url=url)
-            if not clean_markdown:
-                return None
+                resp = await client.get(current)
 
-            doc = ScrapedDocumentSchema(
-                url=url,
-                raw_html=resp.text[:50000],  # Truncate raw storage to 50KB to preserve disk
-                clean_markdown=clean_markdown,
-            )
-            doc.compute_hash()
-            return doc
+                if resp.is_redirect:
+                    location = resp.headers.get("location")
+                    if not location:
+                        return None
+                    current = canonicalize_url(urljoin(str(resp.url), location))
+                    if not current:
+                        return None
+                    continue
+
+                if resp.status_code != 200:
+                    logger.debug(f"HTTP {resp.status_code} fetching '{current}'")
+                    return None
+
+                clean_markdown = self.extractor.extract_text(resp.text, url=current)
+                if not clean_markdown:
+                    return None
+
+                doc = ScrapedDocumentSchema(
+                    url=current,
+                    raw_html=resp.text[:50000],  # Truncate raw storage to 50KB to preserve disk
+                    clean_markdown=clean_markdown,
+                )
+                doc.compute_hash()
+                return doc
+
+            logger.debug(f"Too many redirects for '{url}'")
+            return None
         except Exception as e:
             logger.debug(f"Failed to crawl URL '{url}': {e}")
             return None
