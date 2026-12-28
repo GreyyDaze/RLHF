@@ -65,3 +65,5 @@ Limit of this run: the poisoned page was the only retrieved document (the Wikipe
 **Severity:** Medium. Remote and no login, but the effect is answer manipulation, not code execution.
 
 **Not proven:** The `qwen2.5:0.5b` model (the repo default) was not tested. Results are for 1.5b and 7b.
+
+**Fix status:** not fixed. A prompt-hardening mitigation was not attempted.

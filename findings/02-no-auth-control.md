@@ -42,3 +42,5 @@ The model version changed from 1 to 0 with no credentials.
 **Severity:** High when the port is reachable (the default binds all interfaces). Medium if deployed only on localhost. Impact: unauthorized control of model state and training.
 
 **Not proven:** I did not test `/trigger_learning` end to end (it starts a long training job), and I did not test `/models/promote` (it needs a trained candidate). The missing auth is shared by all three routes in the same app.
+
+**Fix status:** fixed on branch `fixes` (`d9bc901`): the API key is mandatory on the control routes and on `/query`. Retest: `evidence-fixes/02-auth/output-mandatory-after.txt`.

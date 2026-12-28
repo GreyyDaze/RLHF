@@ -84,3 +84,5 @@ $ curl ... /query {"query":"http://localtest.me:9099/internal-gen/documentation"
 **Severity:** High. Remote, no login needed, and fetched content is stored.
 
 **Not proven:** The redirect bypass was not fully tested (`follow_redirects=True` is visible in the code, and public redirect services refuse localhost targets). Cloud metadata access was not tested (no cloud environment here).
+
+**Fix status:** fixed on branch `fixes` (`809d688`): non-public resolved IPs are blocked, and every redirect hop is checked. Retest: `evidence-fixes/01-ssrf/output-after.txt` and `output-redirect-after.txt`.

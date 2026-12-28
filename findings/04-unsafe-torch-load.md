@@ -38,3 +38,5 @@ marker exists after unsafe load: True
 **Severity:** Medium. It needs the victim to load an untrusted checkpoint, but the result is code execution.
 
 **Not proven:** There is no HTTP endpoint that loads an attacker-supplied checkpoint, so this is not remote. The proof shows the unsafe load behavior, not a delivery path.
+
+**Fix status:** fixed on branch `fixes` (`d3f8390`, `b48ed78`): `weights_only=True` at every call site, and checkpoint config is saved as a plain dict. Retest: `evidence-fixes/04-torch-load/output-after.txt`; full suite 233 passed.

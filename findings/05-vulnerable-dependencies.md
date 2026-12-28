@@ -29,3 +29,5 @@ Raw output: `evidence/05-sca/output.txt` (summary: `Found 50 known vulnerabiliti
 **Severity:** Medium. Known vulnerable versions are present. No exploit was written here.
 
 **Not proven:** Whether each CVE can be triggered in this project. That needs a per-CVE analysis of the advisory and the code path.
+
+**Fix status:** not fixed. Package upgrades are still needed.

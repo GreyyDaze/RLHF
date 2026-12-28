@@ -62,3 +62,5 @@ The times are exactly 8s, 16s, 24s ... 80s. Each request waits for all the ones 
 **Severity:** Medium. Availability impact, remote, no login, easy to repeat.
 
 **Not proven:** A full outage under many parallel requests was not tested. What is proven is the serialization and the linear queue growth: with 10 requests, the last waited ~80s.
+
+**Fix status:** fixed on branch `fixes` (`6d316ec`): the network fetch runs outside the lock. Retest: 10 parallel requests at ~8.4s each (`evidence-fixes/03-lock/output-after.txt`).
